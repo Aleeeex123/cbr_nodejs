@@ -1,0 +1,41 @@
+<definitions name = "CbrProxyService"
+            targetNamespace = "http://ithub.ru/cbr/CbrProxyService.wsdl"
+            xmlns = "http://schemas.xmlsoap.org/wsdl/"
+            xmlns:soap = "http://schemas.xmlsoap.org/wsdl/soap/"
+            xmlns:tns = "http://ithub.ru/cbr/CbrProxyService.wsdl"
+            xmlns:xsd = "http://www.w3.org/2001/XMLSchema">
+   <message name="getValutesRequest">
+       <part name="format" type="xsd:string"/>
+   </message>
+   <message name="getValutesResponse">
+       <part name="result" type="xsd:string"/>
+   </message>
+   <message name="getValuteRequest">
+       <part name="code" type="xsd:string"/>
+       <part name="dateFrom" type="xsd:string"/>
+       <part name="dateTo" type="xsd:string"/>
+   </message>
+   <message name="getValuteResponse">
+       <part name="result" type="xsd:string"/>
+   </message>
+   <portType name="CbrProxyPortType">
+       <operation name="getValutes">
+           <input message="tns:getValutesRequest"/>
+           <output message="tns:getValutesResponse"/>
+       </operation>
+       <operation name="getValute">
+           <input message="tns:getValuteRequest"/>
+           <output message="tns:getValuteResponse"/>
+       </operation>
+   </portType>
+   <binding name = "CbrProxyBinding" type="tns:CbrProxyPortType">
+       <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+       <operation name="getValutes"/>
+       <operation name="getValute"/>
+   </binding>
+   <service name="CbrProxyService">
+       <port binding="tns:CbrProxyBinding" name="CbrProxyPort">
+           <soap:address location = "http://localhost:8000/cbr/" />
+       </port>
+   </service>
+</definitions>
